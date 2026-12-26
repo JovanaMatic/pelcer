@@ -1,6 +1,8 @@
+<script lang="ts"></script>
 <template>
   <div>
+    <AppHeader />
     <NuxtRouteAnnouncer />
-    <NuxtWelcome />
+    <NuxtPage />
   </div>
 </template>
