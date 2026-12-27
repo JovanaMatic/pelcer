@@ -1,4 +1,4 @@
-<script lang="ts"></script>
+<script setup lang="ts"></script>
 <template>
   <div class="overflow-hidden border-2 border-black bg-white shadow-[4px_4px_0_0_#000]">
   <img class="h-64 w-full object-contain opacity-24 sm:h-72" src="/images/plantPlaceholder.svg" alt="Sunset in the mountains">
