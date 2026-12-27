@@ -24,6 +24,10 @@
           </li>
 
           <li>
+            <NuxtLink class="text-black font-bold transition hover:text-black/75" to="/plants"> Plants </NuxtLink>
+          </li>
+
+          <li>
             <NuxtLink class="text-black font-bold transition hover:text-black/75" to="/share"> Share </NuxtLink>
           </li>
 
@@ -78,57 +82,48 @@
   >
     <ul class="space-y-1">
       <li>
-        <a
+        <NuxtLink
           class="block rounded-md px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100"
-          href="#"
+          to="/"
+        >
+          Home
+        </NuxtLink>
+      </li>
+
+      <li>
+        <NuxtLink
+          class="block rounded-md px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100"
+          to="/about"
         >
           About
-        </a>
+        </NuxtLink>
       </li>
 
       <li>
-        <a
+        <NuxtLink
           class="block rounded-md px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100"
-          href="#"
+          to="/privacy"
         >
-          Careers
-        </a>
+          Privacy
+        </NuxtLink>
       </li>
 
       <li>
-        <a
+        <NuxtLink
           class="block rounded-md px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100"
-          href="#"
+          to="/plants"
         >
-          History
-        </a>
+          Plants
+        </NuxtLink>
       </li>
 
       <li>
-        <a
+        <NuxtLink
           class="block rounded-md px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100"
-          href="#"
+          to="/share"
         >
-          Services
-        </a>
-      </li>
-
-      <li>
-        <a
-          class="block rounded-md px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100"
-          href="#"
-        >
-          Projects
-        </a>
-      </li>
-
-      <li>
-        <a
-          class="block rounded-md px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100"
-          href="#"
-        >
-          Blog
-        </a>
+          Share
+        </NuxtLink>
       </li>
     </ul>
   </nav>
