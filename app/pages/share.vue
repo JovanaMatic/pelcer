@@ -1,4 +1,6 @@
 <script lang="ts"></script>
 <template>
-  <div>Share</div>
+  <div class="">
+    Share
+  </div>
 </template>

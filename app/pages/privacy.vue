@@ -1,4 +1,6 @@
 <script lang="ts"></script>
 <template>
-  <div>Privacy</div>
+  <div class="">
+    Privacy
+  </div>
 </template>
