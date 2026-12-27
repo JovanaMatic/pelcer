@@ -1,4 +1,4 @@
 <script lang="ts"></script>
 <template>
-  <div></div>
+  <PlantCard />
 </template>
