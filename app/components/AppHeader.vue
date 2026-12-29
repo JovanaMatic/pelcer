@@ -1,36 +1,28 @@
 <script setup lang="ts">
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/plants', label: 'Plants' },
+  { to: '/share', label: 'Share' },
+]
+
+const linkClass =
+  'border-2 border-transparent px-3 py-1.5 text-black font-bold transition hover:text-black/75 aria-[current=page]:border-black aria-[current=page]:bg-pink-600 aria-[current=page]:text-white aria-[current=page]:shadow-[4px_4px_0_0_#000]'
 </script>
 <template>
   <header class="sticky top-0 z-50 bg-lime-400">
-  <div class="mx-auto flex h-40 max-w-7xl items-center gap-8 border-b-2 border-black px-4 sm:px-6 lg:px-8">
+  <div class="mx-auto flex max-w-7xl items-end gap-8 border-b-2 border-black px-4 pt-8 pb-6 sm:px-6 lg:px-8">
     <NuxtLink to="/">
       <span class="sr-only">Home</span>
-      <img class=" block h-34" src="/images/logoBlack.svg" alt="Home" />
+      <img class=" block h-32" src="/images/logoBlack.svg" alt="Home" />
     </NuxtLink>
 
     <div class="flex flex-1 items-center justify-end md:justify-between">
       <nav aria-label="Global" class="hidden md:block">
         <ul class="flex items-center gap-6 text-sm">
-          <li>
-            <NuxtLink class="text-black font-bold transition hover:text-black/75" to="/"> Home </NuxtLink>
+          <li v-for="link in links" :key="link.to">
+            <NuxtLink :class="linkClass" :to="link.to">{{ link.label }}</NuxtLink>
           </li>
-
-          <li>
-            <NuxtLink class="text-black font-bold transition hover:text-black/75" to="/about"> About </NuxtLink>
-          </li>
-
-          <li>
-            <NuxtLink class="text-black font-bold transition hover:text-black/75" to="/privacy"> Privacy </NuxtLink>
-          </li>
-
-          <li>
-            <NuxtLink class="text-black font-bold transition hover:text-black/75" to="/plants"> Plants </NuxtLink>
-          </li>
-
-          <li>
-            <NuxtLink class="text-black font-bold transition hover:text-black/75" to="/share"> Share </NuxtLink>
-          </li>
-
         </ul>
       </nav>
 
@@ -96,15 +88,6 @@
           to="/about"
         >
           About
-        </NuxtLink>
-      </li>
-
-      <li>
-        <NuxtLink
-          class="block rounded-md px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100"
-          to="/privacy"
-        >
-          Privacy
         </NuxtLink>
       </li>
 

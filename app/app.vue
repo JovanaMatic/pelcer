@@ -6,5 +6,6 @@
     <NuxtRouteAnnouncer />
     <NuxtPage />
     </div>
+    <AppFooter />
   </div>
 </template>
