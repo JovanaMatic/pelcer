@@ -8,7 +8,11 @@ const imageFile = ref<File | null>(null)
 const imagePreview = ref('')
 const imageError = ref('')
 const MAX_SIZE = 5 * 1024 * 1024
-const ALLOWED = ['image/svg+xml', 'image/png', 'image/jpeg','image/gif']
+const ALLOWED = ['image/png', 'image/jpeg','image/gif']
+
+const maxCharacters = computed(() => {
+    return 200 - plantDescription.value.length
+})
 
 const handleSubmit = () => {
   console.log('Submit')
@@ -58,28 +62,29 @@ onUnmounted(() => {
           <div v-if="!imagePreview" class="flex flex-col items-center justify-center text-body pt-5 pb-6">
               <svg class="w-8 h-8 mb-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h3a3 3 0 0 0 0-6h-.025a5.56 5.56 0 0 0 .025-.5A5.5 5.5 0 0 0 7.207 9.021C7.137 9.017 7.071 9 7 9a4 4 0 1 0 0 8h2.167M12 19v-9m0 0-2 2m2-2 2 2"/></svg>
               <p class="mb-2 text-sm"><span class="font-semibold">Click to upload</span> or drag and drop</p>
-              <p class="text-xs">SVG, PNG, JPG or GIF </p>
+              <p class="text-xs">PNG, JPG or GIF </p>
           </div>
-          <img v-else :src="imagePreview" class="h-full object-contain" />
-          <input id="dropzone-file" type="file" class="hidden" @change="onFileChange" accept="image/svg+xml,image/png,image/jpeg,image/gif" />
+          <img v-else :src="imagePreview" alt="preview image" class="h-full object-contain" />
+          <input id="dropzone-file" type="file" class="hidden" @change="onFileChange" accept="image/png,image/jpeg,image/gif" />
           <p v-if="imageError" class="mt-2 text-sm text-red-600">{{ imageError }}</p>
       </label>
-      <label v-if="imageFile" for="dropzone-file" class="mt-3 inline-block cursor-pointer border-2 border-black bg-pink-600 px-4 py-2 text-sm font-medium text-white shadow-[4px_4px_0_0_#000]">Upload another image</label>
+      <label v-if="imageFile" for="dropzone-file" class="mt-3 inline-block cursor-pointer border-2 border-black bg-pink-600 px-4 py-2 text-sm font-medium text-white shadow-[4px_4px_0_0_#000]" accept="image/png,image/jpeg,image/gif">Upload another image</label>
     </div>
 
     <div>
-        <label for="name" class="block mb-2.5 text-sm font-medium text-heading">Plant name</label>
+        <label for="plant-name" class="block mb-2.5 text-sm font-medium text-heading">Plant name</label>
         <input type="text" id="plant-name" v-model="plantName" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Plant name" required />
     </div>
 
     <div>
       <label for="message" class="block mb-2.5 text-sm font-medium text-heading">Your message</label>
-      <textarea id="message" rows="4" v-model="plantDescription" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write short description of your plant..."></textarea>
+      <textarea id="message" rows="4" v-model="plantDescription" maxlength="200" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write short description of your plant..."></textarea>
+      <span class="text-sm">0/{{ maxCharacters }}</span>
     </div>
 
     <div>
         <label for="location" class="block mb-2.5 text-sm font-medium text-heading">Location</label>
-        <input type="text" id="plant-location" v-model="location" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Your address" required />
+        <input type="text" id="plant-location" v-model="location" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Your city or area" required />
     </div>
 
     <div>

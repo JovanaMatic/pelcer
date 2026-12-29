@@ -3,7 +3,6 @@ const links = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/plants', label: 'Plants' },
-  { to: '/share', label: 'Share' },
 ]
 
 const linkClass =
@@ -28,19 +27,12 @@ const linkClass =
 
       <div class="flex items-center gap-4">
         <div class="sm:flex sm:gap-4">
-          <a
-            class="block border-2 border-black bg-pink-600 px-5 py-2.5 text-sm font-medium text-white shadow-[4px_4px_0_0_#000] transition hover:bg-pink-700"
-            href="#"
-          >
-            Login
-          </a>
-
-          <a
+          <NuxtLink
             class="hidden border-2 border-black bg-gray-100 px-5 py-2.5 text-sm font-medium text-pink-700 shadow-[4px_4px_0_0_#000] transition hover:text-pink-700/75 sm:block"
-            href="#"
+            href="/share"
           >
-            Register
-          </a>
+            Share
+          </ NuxtLink>
         </div>
 
         <button

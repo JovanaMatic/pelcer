@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Plant } from '../../../shared/types/plantData'
+
 const plantData = [
   {
     id: 1,
@@ -6,7 +8,7 @@ const plantData = [
     description: '2 years old plant',
     image_path: '',
     email: 'test@test.com',
-    shearing_option: 'exchange'
+    sharing_option: 'exchange'
   },
   {
     id: 2,
@@ -14,7 +16,7 @@ const plantData = [
     description: '4 years old plant',
     image_path: '',
     email: 'test2@test.com',
-    shearing_option: 'exchange'
+    sharing_option: 'exchange'
   },
   {
     id: 3,
@@ -22,7 +24,7 @@ const plantData = [
     description: '6 years old plant',
     image_path: '',
     email: 'test3@test.com',
-    shearing_option: 'exchange'
+    sharing_option: 'exchange'
   },
   {
     id: 4,
@@ -30,9 +32,9 @@ const plantData = [
     description: '6 years old plant',
     image_path: '',
     email: 'test3@test.com',
-    shearing_option: 'exchange'
+    sharing_option: 'exchange'
   }
-]
+] satisfies Plant[]
 </script>
 <template>
   <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 pt-10 sm:grid-cols-2 lg:grid-cols-3">

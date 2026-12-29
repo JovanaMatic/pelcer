@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import type { plantData } from '../../shared/types/plantData'
+import type { Plant } from '../../shared/types/plantData'
 
 const props = defineProps<{
-  plantData: plantData[]
+  plantData: Plant[]
 }>()
 </script>
 <template>

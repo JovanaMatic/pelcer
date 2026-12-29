@@ -11,7 +11,7 @@ const footerLinksClass = 'font-bold text-lime-400 transition hover:text-lime-400
 const mapSrc = ref('https://www.google.com/maps?q=plant+nurseries&z=13&output=embed')
 
 // Geolocation only exists in the browser — run after mount, not during SSR.
-onMounted(() => {
+const handleMap = () => {
   if (!('geolocation' in navigator)) {
     console.error('Geolocation is not supported by this browser.')
     return
@@ -29,7 +29,7 @@ onMounted(() => {
       maximumAge: 0             // Do not use a cached position
     }
   )
-})
+}
 </script>
 <template>
   <div class="flex flex-col mt-20">
@@ -48,14 +48,14 @@ onMounted(() => {
             </nav>
           </div>
           <div class="map">
-            <h3 class="mb-4 inline-block pb-3 text-xl text-lime-400">Find a plant nursery near you</h3>
+            <h3 class="block border-2 border-black bg-pink-600 px-5 py-2.5 text-sm font-medium text-white shadow-[4px_4px_0_0_#000] transition hover:bg-lime-700 cursor-pointer mb-4 shadow-[4px_4px_0_0_#a3e635]" @click="handleMap">Click to find a plant nursery near you:</h3>
             <div class="shadow-[8px_8px_0_0_#a3e635]">
               <iframe :src="mapSrc" class="h-56 w-full max-w-xl border-0" allowfullscreen="false" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
           </div>
         </div>
         <div>
-          <div class="flex items-center justify-center">
+          <div class="flex items-center justify-center mt-8">
               <div class="flex justify-center gap-8">
                 <NuxtLink to="#" class="text-body hover:text-heading text-lime-400">
                     <svg class="w-8 h-8" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M13.135 6H15V3h-1.865a4.147 4.147 0 0 0-4.142 4.142V9H7v3h2v9.938h3V12h2.021l.592-3H12V6.591A.6.6 0 0 1 12.592 6h.543Z" clip-rule="evenodd"/></svg>
