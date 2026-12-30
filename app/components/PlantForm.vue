@@ -1,21 +1,27 @@
 <script setup lang="ts">
+import type { SharingOption } from '../../shared/types/plantData'
+
 const plantName = ref('')
 const plantDescription = ref('')
 const email = ref('')
-const sharingOption = ref('exchange')
+const sharingOption = ref<SharingOption>('exchange')
 const location = ref('')
 const imageFile = ref<File | null>(null)
 const imagePreview = ref('')
 const imageError = ref('')
 const MAX_SIZE = 5 * 1024 * 1024
-const ALLOWED = ['image/png', 'image/jpeg','image/gif']
+const ALLOWED = [
+    'image/png',
+    'image/jpeg',
+    'image/gif',
+    'image/webp'
+]
 
 const maxCharacters = computed(() => {
     return 200 - plantDescription.value.length
 })
 
 const handleSubmit = () => {
-  console.log('Submit')
   if (!imageFile.value) {
     imageError.value = 'Please add an image'
     return
@@ -62,7 +68,7 @@ onUnmounted(() => {
           <div v-if="!imagePreview" class="flex flex-col items-center justify-center text-body pt-5 pb-6">
               <svg class="w-8 h-8 mb-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h3a3 3 0 0 0 0-6h-.025a5.56 5.56 0 0 0 .025-.5A5.5 5.5 0 0 0 7.207 9.021C7.137 9.017 7.071 9 7 9a4 4 0 1 0 0 8h2.167M12 19v-9m0 0-2 2m2-2 2 2"/></svg>
               <p class="mb-2 text-sm"><span class="font-semibold">Click to upload</span> or drag and drop</p>
-              <p class="text-xs">PNG, JPG or GIF </p>
+              <p class="text-xs">PNG, JPG, GIF or WebP </p>
           </div>
           <img v-else :src="imagePreview" alt="preview image" class="h-full object-contain" />
           <input id="dropzone-file" type="file" class="hidden" @change="onFileChange" accept="image/png,image/jpeg,image/gif" />
@@ -79,11 +85,11 @@ onUnmounted(() => {
     <div>
       <label for="message" class="block mb-2.5 text-sm font-medium text-heading">Your message</label>
       <textarea id="message" rows="4" v-model="plantDescription" maxlength="200" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write short description of your plant..."></textarea>
-      <span class="text-sm">0/{{ maxCharacters }}</span>
+      <span class="text-sm">{{ maxCharacters }}/200</span>
     </div>
 
     <div>
-        <label for="location" class="block mb-2.5 text-sm font-medium text-heading">Location</label>
+        <label for="plant-location" class="block mb-2.5 text-sm font-medium text-heading">Location</label>
         <input type="text" id="plant-location" v-model="location" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Your city or area" required />
     </div>
 
@@ -93,7 +99,7 @@ onUnmounted(() => {
     </div>
 
     <div>
-      <label for="sharing" class="block mb-2.5 text-sm font-medium text-heading">Shearing option</label>
+      <label for="sharing" class="block mb-2.5 text-sm font-medium text-heading">Sharing option</label>
       <ul class="items-center w-full text-sm font-medium text-heading bg-neutral-primary-soft border border-default rounded-lg sm:flex">
           <li class="w-full border-b border-default sm:border-b-0 sm:border-r sm:last:border-r-0">
               <div class="flex items-center ps-3">

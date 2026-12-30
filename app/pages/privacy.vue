@@ -5,7 +5,7 @@
     <article class="border border-gray-300 bg-white p-8 font-['Martian_Mono'] text-gray-700 shadow-sm sm:p-12">
       <header class="mb-10 border-b border-gray-200 pb-6">
         <h1 class="text-3xl font-bold text-gray-900">Privacy Policy</h1>
-        <p class="mt-2 text-sm text-gray-500">Last updated: {{ formatDate() }}</p>
+        <p class="mt-2 text-sm text-gray-500">Last updated: 30 December, 2026</p>
       </header>
 
       <section class="mb-10">

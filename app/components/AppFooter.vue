@@ -48,7 +48,7 @@ const handleMap = () => {
             </nav>
           </div>
           <div class="map">
-            <h3 class="block border-2 border-black bg-pink-600 px-5 py-2.5 text-sm font-medium text-white shadow-[4px_4px_0_0_#000] transition hover:bg-lime-700 cursor-pointer mb-4 shadow-[4px_4px_0_0_#a3e635]" @click="handleMap">Click to find a plant nursery near you:</h3>
+            <button type="button" class="block border-2 border-black bg-pink-600 px-5 py-2.5 text-sm font-medium text-white shadow-[4px_4px_0_0_#000] transition hover:bg-lime-700 cursor-pointer mb-4 shadow-[4px_4px_0_0_#a3e635]" @click="handleMap">Click to find a plant nursery near you:</button>
             <div class="shadow-[8px_8px_0_0_#a3e635]">
               <iframe :src="mapSrc" class="h-56 w-full max-w-xl border-0" allowfullscreen="false" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
