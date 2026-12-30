@@ -6,5 +6,7 @@ const props = defineProps<{
 }>()
 </script>
 <template>
-  <PlantCard v-for="plant in plantData" :key="plant.id" :data="plant" />
+  <NuxtLink v-for="plant in plantData" :key="plant.id" :to="`/plants/${plant.id}`">
+    <PlantCard :data="plant" />
+  </NuxtLink>
 </template>
