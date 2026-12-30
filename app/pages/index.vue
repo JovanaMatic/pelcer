@@ -1,4 +1,5 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+</script>
 <template>
   <div class="mx-auto flex max-w-7xl items-start justify-between gap-8 px-4 pt-10 pb-20 sm:px-6 lg:px-8">
     <div class="flex flex-col">

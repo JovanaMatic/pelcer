@@ -8,6 +8,9 @@ const links = [
 
 const linkClass =
   'border-2 border-transparent px-3 py-1.5 text-black font-bold transition hover:text-black/75 aria-[current=page]:border-black aria-[current=page]:bg-pink-600 aria-[current=page]:text-white aria-[current=page]:shadow-[4px_4px_0_0_#000]'
+
+const mobileLinkClass =
+  'border-2 border-transparent px-3 py-1.5 text-black font-bold transition hover:text-black/75 aria-[current=page]:text-pink-600'
 </script>
 <template>
   <header class="sticky top-0 z-50 bg-lime-400">
@@ -30,10 +33,10 @@ const linkClass =
         <div class="sm:flex sm:gap-4">
           <NuxtLink
             class="hidden border-2 border-black bg-gray-100 px-5 py-2.5 text-sm font-medium text-pink-700 shadow-[4px_4px_0_0_#000] transition hover:text-pink-700/75 sm:block"
-            href="/share"
+            to="/share"
           >
-            Share
-          </ NuxtLink>
+          Share
+          </NuxtLink>
         </div>
 
         <button
@@ -66,41 +69,9 @@ const linkClass =
     class="inset-x-0 top-16 bottom-auto m-0 h-auto w-full border-0 border-b border-gray-200 bg-white p-4 shadow-sm md:hidden"
   >
     <ul class="space-y-1">
-      <li>
-        <NuxtLink
-          class="block rounded-md px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100"
-          to="/"
-        >
-          Home
-        </NuxtLink>
-      </li>
-
-      <li>
-        <NuxtLink
-          class="block rounded-md px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100"
-          to="/about"
-        >
-          About
-        </NuxtLink>
-      </li>
-
-      <li>
-        <NuxtLink
-          class="block rounded-md px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100"
-          to="/plants"
-        >
-          Plants
-        </NuxtLink>
-      </li>
-
-      <li>
-        <NuxtLink
-          class="block rounded-md px-3 py-2 text-sm text-gray-700 transition hover:bg-gray-100"
-          to="/share"
-        >
-          Share
-        </NuxtLink>
-      </li>
+      <li v-for="link in links" :key="link.to">
+            <NuxtLink :class="mobileLinkClass" :to="link.to">{{ link.label }}</NuxtLink>
+          </li>
     </ul>
   </nav>
 </header>
