@@ -4,8 +4,8 @@ const footerLinks = [
   { to: '/about', label: 'About' },
   { to: '/plants', label: 'Plants' },
   { to: '/share', label: 'Share' },
+  { to: '/privacy', label: 'Privacy' },
 ]
-const currentYear = new Date()
 const footerLinksClass = 'font-bold text-lime-400 transition hover:text-lime-400/75'
 // Default: let Google center by the visitor's IP; overridden once we get GPS coords.
 const mapSrc = ref('https://www.google.com/maps?q=plant+nurseries&z=13&output=embed')
@@ -78,7 +78,7 @@ const handleMap = () => {
         </div>
         <div>
           <hr class="my-6 border-default sm:mx-auto lg:my-4" />
-          <span class="block text-sm text-body sm:text-center text-lime-400">© {{ currentYear.getFullYear() }} <a href="https://github.com/JovanaMatic" class="hover:underline">JovanaMatic</a>. All Rights Reserved.</span>
+          <span class="block text-sm text-body sm:text-center text-lime-400">© {{ getCurrentYear()}} <a href="https://github.com/JovanaMatic" class="hover:underline">JovanaMatic</a>. All Rights Reserved.</span>
         </div>
       </div>
     </div>

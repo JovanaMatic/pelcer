@@ -3,6 +3,7 @@ const links = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/plants', label: 'Plants' },
+  { to: '/privacy', label: 'Privacy' },
 ]
 
 const linkClass =
