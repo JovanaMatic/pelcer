@@ -21,11 +21,28 @@ const maxCharacters = computed(() => {
     return 200 - plantDescription.value.length
 })
 
+const submitModal = ref(false)
+const submitForm = ref(false)
+
+const errors = computed(() => ({
+    plantName: plantName.value.trim() ? '' : 'Please enter a plant name',
+    description: plantDescription.value.trim() ? '' : 'Please enter plant description',
+    email: email.value.trim() ? '' : 'Please enter email',
+    location:location.value.trim() ? '' : 'Please enter city or area',
+    image: imageFile.value ? null : 'Please upload a plant image'
+
+}))
+
+const isFormValid = computed(() => {
+    return Object.values(errors.value).every(error => !error)
+})
+
 const handleSubmit = () => {
-  if (!imageFile.value) {
-    imageError.value = 'Please add an image'
-    return
-  }
+    submitForm.value = true
+
+    if (!isFormValid.value) return
+
+    submitModal.value = true
 }
 
 const onFileChange = (e: Event) => {
@@ -61,8 +78,14 @@ onUnmounted(() => {
 })
 </script>
 <template>
-  <div class="flex justify-center pt-10">
-  <form class="flex w-full max-w-lg flex-col gap-6 px-4 py-10 border-2 border-black bg-white shadow-[4px_4px_0_0_#000]" @submit.prevent="handleSubmit">
+  <PlantDialog v-model="submitModal" title="Successful submit">
+    <p>You have successfully added plant</p>
+    <template #footer>
+      <button @click="submitModal = false" class="font-bold text-xl">Ok</button>
+    </template>
+  </PlantDialog>
+  <div class="flex justify-center px-4 pt-10 sm:px-6 lg:px-8">
+  <form novalidate class="flex w-full max-w-lg flex-col gap-6 px-4 py-10 border-2 border-black bg-white shadow-[4px_4px_0_0_#000]" @submit.prevent="handleSubmit">
     <div>
       <label for="dropzone-file" class="flex flex-col items-center justify-center h-64 bg-neutral-secondary-medium border border-dashed border-default-strong rounded-base cursor-pointer hover:bg-neutral-tertiary-medium">
           <div v-if="!imagePreview" class="flex flex-col items-center justify-center text-body pt-5 pb-6">
@@ -71,31 +94,114 @@ onUnmounted(() => {
               <p class="text-xs">PNG, JPG, GIF or WebP </p>
           </div>
           <img v-else :src="imagePreview" alt="preview image" class="h-full object-contain" />
-          <input id="dropzone-file" type="file" class="hidden" @change="onFileChange" accept="image/png,image/jpeg,image/gif" />
-          <p v-if="imageError" class="mt-2 text-sm text-red-600">{{ imageError }}</p>
+          <input
+            id="dropzone-file"
+            type="file"
+            class="hidden"
+            :class="submitForm && (imageError || errors.image)
+                ? 'border-red-600'
+                : 'border-black'"
+            @change="onFileChange"
+            accept="image/png,image/jpeg,image/gif"
+        />
+          <p
+            v-if="submitForm && (imageError || errors.image)"
+            id="plant-name-error"
+            class="mt-1 text-sm text-red-600"
+            >
+            {{ imageError || errors.image }}
+        </p>
       </label>
       <label v-if="imageFile" for="dropzone-file" class="mt-3 inline-block cursor-pointer border-2 border-black bg-pink-600 px-4 py-2 text-sm font-medium text-white shadow-[4px_4px_0_0_#000]" accept="image/png,image/jpeg,image/gif">Upload another image</label>
     </div>
 
     <div>
         <label for="plant-name" class="block mb-2.5 text-sm font-medium text-heading">Plant name</label>
-        <input type="text" id="plant-name" v-model="plantName" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Plant name" required />
+        <input
+            type="text"
+            id="plant-name"
+            v-model="plantName"
+            class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+            :class="submitForm && errors.plantName
+                ? 'border-red-600'
+                : 'border-black'"
+            placeholder="Plant name"
+            required
+        />
+        <p
+            v-if="submitForm && errors.plantName"
+            id="plant-name-error"
+            class="mt-1 text-sm text-red-600"
+            >
+            {{ errors.plantName }}
+        </p>
     </div>
 
     <div>
       <label for="message" class="block mb-2.5 text-sm font-medium text-heading">Your message</label>
-      <textarea id="message" rows="4" v-model="plantDescription" maxlength="200" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full p-3.5 shadow-xs placeholder:text-body" placeholder="Write short description of your plant..."></textarea>
+      <textarea
+        id="message"
+        rows="4"
+        v-model="plantDescription"
+        maxlength="200"
+        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full p-3.5 shadow-xs placeholder:text-body"
+        :class="submitForm && errors.description
+                ? 'border-red-600'
+                : 'border-black'"
+        placeholder="Write short description of your plant..."
+      ></textarea>
+    <p
+        v-if="submitForm && errors.description"
+        id="plant-name-error"
+        class="mt-1 text-sm text-red-600"
+        >
+        {{ errors.description }}
+    </p>
       <span class="text-sm">{{ maxCharacters }}/200</span>
     </div>
 
     <div>
         <label for="plant-location" class="block mb-2.5 text-sm font-medium text-heading">Location</label>
-        <input type="text" id="plant-location" v-model="location" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="Your city or area" required />
+        <input
+            type="text"
+            id="plant-location"
+            v-model="location"
+            class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+            :class="submitForm && errors.location
+                ? 'border-red-600'
+                : 'border-black'"
+            placeholder="Your city or area"
+            required
+        />
+        <p
+            v-if="submitForm && errors.location"
+            id="plant-name-error"
+            class="mt-1 text-sm text-red-600"
+            >
+            {{ errors.location }}
+        </p>
     </div>
 
     <div>
         <label for="email" class="block mb-2.5 text-sm font-medium text-heading">Email address</label>
-        <input type="email" id="email" v-model="email" class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" placeholder="john.doe@company.com" required />
+        <input
+            type="email"
+            id="email"
+            v-model="email"
+            class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+            :class="submitForm && errors.email
+                ? 'border-red-600'
+                : 'border-black'"
+            placeholder="john.doe@company.com"
+            required
+        />
+        <p
+            v-if="submitForm && errors.email"
+            id="plant-name-error"
+            class="mt-1 text-sm text-red-600"
+            >
+            {{ errors.email }}
+        </p>
     </div>
 
     <div>

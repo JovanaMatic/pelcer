@@ -8,12 +8,14 @@ defineProps({
 const dialogRef = ref<HTMLDialogElement | null>(null)
 
 watch(isOpen, (open) => {
-  if (open) {
+  if (!dialogRef.value) return
+
+  if (open && !dialogRef.value.open) {
     dialogRef.value?.showModal()
-  } else {
+  } else if (!open && dialogRef.value.open) {
     dialogRef.value?.close()
   }
-})
+}, { flush: 'post' })
 
 function onBackdropClick(event: Event) {
   if (event.target === dialogRef.value) {
