@@ -17,17 +17,15 @@ const ALLOWED = [
     'image/webp'
 ]
 
-const maxCharacters = computed(() => {
-    return 200 - plantDescription.value.length
-})
-
 const submitModal = ref(false)
 const submitForm = ref(false)
 
 const errors = computed(() => ({
     plantName: plantName.value.trim() ? '' : 'Please enter a plant name',
     description: plantDescription.value.trim() ? '' : 'Please enter plant description',
-    email: email.value.trim() ? '' : 'Please enter email',
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())
+  ? ''
+  : 'Please enter a valid email address',
     location:location.value.trim() ? '' : 'Please enter city or area',
     image: imageFile.value ? null : 'Please upload a plant image'
 
@@ -102,17 +100,18 @@ onUnmounted(() => {
                 ? 'border-red-600'
                 : 'border-black'"
             @change="onFileChange"
-            accept="image/png,image/jpeg,image/gif"
+            accept="image/png,image/jpeg,image/gif,image/webp"
+            :aria-invalid="submitForm && !!imageError"
+            aria-describedby="image-error"
         />
-          <p
-            v-if="submitForm && (imageError || errors.image)"
-            id="plant-name-error"
+      </label>
+      <label v-if="imageFile" for="dropzone-file" class="mt-3 inline-block cursor-pointer border-2 border-black bg-pink-600 px-4 py-2 text-sm font-medium text-white shadow-[4px_4px_0_0_#000]" accept="image/png,image/jpeg,image/gif">Upload another image</label>
+      <p v-if="submitForm && (imageError || errors.image)"
+            id="image-error"
             class="mt-1 text-sm text-red-600"
             >
             {{ imageError || errors.image }}
-        </p>
-      </label>
-      <label v-if="imageFile" for="dropzone-file" class="mt-3 inline-block cursor-pointer border-2 border-black bg-pink-600 px-4 py-2 text-sm font-medium text-white shadow-[4px_4px_0_0_#000]" accept="image/png,image/jpeg,image/gif">Upload another image</label>
+      </p>
     </div>
 
     <div>
@@ -126,6 +125,8 @@ onUnmounted(() => {
                 ? 'border-red-600'
                 : 'border-black'"
             placeholder="Plant name"
+            :aria-invalid="submitForm && !!errors.plantName"
+            aria-describedby="plant-name-error"
             required
         />
         <p
@@ -149,15 +150,17 @@ onUnmounted(() => {
                 ? 'border-red-600'
                 : 'border-black'"
         placeholder="Write short description of your plant..."
+        :aria-invalid="submitForm && !!errors.description"
+        aria-describedby="description-error"
       ></textarea>
     <p
         v-if="submitForm && errors.description"
-        id="plant-name-error"
+        id="description-error"
         class="mt-1 text-sm text-red-600"
         >
         {{ errors.description }}
     </p>
-      <span class="text-sm">{{ maxCharacters }}/200</span>
+      <span class="text-sm">{{ plantDescription.length }}/200</span>
     </div>
 
     <div>
@@ -172,10 +175,12 @@ onUnmounted(() => {
                 : 'border-black'"
             placeholder="Your city or area"
             required
+            :aria-invalid="submitForm && !!errors.location"
+            aria-describedby="location-error"
         />
         <p
             v-if="submitForm && errors.location"
-            id="plant-name-error"
+            id="location-error"
             class="mt-1 text-sm text-red-600"
             >
             {{ errors.location }}
@@ -194,10 +199,12 @@ onUnmounted(() => {
                 : 'border-black'"
             placeholder="john.doe@company.com"
             required
+            :aria-invalid="submitForm && !!errors.email"
+            aria-describedby="email-error"
         />
         <p
             v-if="submitForm && errors.email"
-            id="plant-name-error"
+            id="email-error"
             class="mt-1 text-sm text-red-600"
             >
             {{ errors.email }}
